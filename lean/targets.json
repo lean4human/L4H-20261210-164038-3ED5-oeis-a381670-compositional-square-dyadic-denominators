@@ -24,6 +24,30 @@
           "value": "猜想断言级数的每个系数的既约分母都是二的幂。若猜想成立，形式复合方程便可模任意奇素数约化。"
         }
       },
+      "review": {
+        "boundary_cases": "The first two normalized coefficients are zero and one, both with denominator one and exponent zero. Any later zero coefficient also has denominator one, and all indices are included.",
+        "correspondence": {
+          "conclusion": "The target identifies a unique normalized series and asserts that at every natural index its positive reduced denominator equals a power of two with a natural exponent.",
+          "correspondence": "Lean uses a predicate with both initial coefficients and the equation, a unique existence conjunct and a universal implication with an exponent chosen after the index. These encode the description of the series and the affirmative assertion in the comment.",
+          "definitions": "The formal variable, ordinary coefficients and self-composition correspond to the indeterminate, coefficient map and substitution on rational power series. The rational denominator operation returns the positive denominator in lowest terms.",
+          "hypotheses": "The same rational series has constant coefficient zero, linear coefficient one and satisfies the exact functional equation in the entry name. The zero constant coefficient permits self-composition.",
+          "reviewer": "site-review-L7oOhi6tOwEkdayBluCNJDU-WzHHCxV0cpninxX_AnM",
+          "scope": "The conjecture concerns the entire denominator sequence in A381670. Existence and uniqueness make its defining description explicit. The numerator cross-reference concerns another sequence, and rescaled even integrality is used in the proof.",
+          "source_statement": "The sole A381670 comment asks whether all terms are powers of two. The entry name, offset and PARI program identify these terms as reduced denominators of the ordinary rational coefficients starting at index zero."
+        },
+        "dependencies": "The target imports the Mathlib formal power series substitution module and uses the rational denominator operation. The proof candidate cites the pinned Trureturing construction, normalization and equation, uniqueness and denominator theorems.",
+        "domains": "The series and its coefficients are over the rationals, and the index and exponent are natural numbers starting at zero. The reduced denominator is a positive natural number.",
+        "evidence": {
+          "audit_sha256": "7480c76dc0c07308d3b5359b7e43a1e94cea81615c373b9a53d93c659af08e5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d94df1cfc2db76fa6e30ee2f5e81d40f6470fd20b1845bb13ce45b5d9f586b8d"
+        },
+        "nonvacuity": "The separate unique existence conjunct requires an actual normalized series. The pinned upstream construction and its functional equation supply the witness, and its uniqueness theorem identifies every admissible series with it.",
+        "preparer": "site-publication-3553012ad277612a26c8fc015914d02f284f79bf",
+        "reviewer": "site-review-L7oOhi6tOwEkdayBluCNJDU-WzHHCxV0cpninxX_AnM",
+        "source_sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e",
+        "target_digest": "84952fc40454affa5cd06fb3eed8cdea1407c392eb5fdc4570901ff6c579b0f9"
+      },
       "source": {
         "authors": [
           "Thomas Scheuerle"
@@ -34,7 +58,7 @@
         "revision": "3553012ad277612a26c8fc015914d02f284f79bf",
         "sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "84952fc40454affa5cd06fb3eed8cdea1407c392eb5fdc4570901ff6c579b0f9"
     }
   }
