@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $A(x)=\\sum_{n\\ge 0} c_n x^n$ be the unique formal power series over $\\mathbb{Q}$ with $c_0=0$ and $c_1=1$ satisfying\n$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$\nProve that for every $n\\ge 0$ the positive denominator of $c_n$ in lowest terms is $2^e$ for some integer $e\\ge 0$. The reduced denominator of $0$ is $1$.",
           "title": "Scheuerle’s power-of-two denominator conjecture for OEIS A381670",
-          "value": "The assertion places the solution in $\\mathbb{Z}[1/2][[x]]$, where the equation can be reduced modulo every odd prime."
+          "value": "The conjecture says that every coefficient has a reduced denominator that is a power of two. This would allow the formal composition equation to be reduced modulo any odd prime."
         },
         "zh": {
           "statement": "设 $A(x)=\\sum_{n\\ge 0} c_n x^n$ 是 $\\mathbb{Q}$ 上唯一满足 $c_0=0$、$c_1=1$ 和下列方程的形式幂级数\n$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$\n证明对每个 $n\\ge 0$，$c_n$ 的正既约分母都等于某个 $2^e$，其中 $e\\ge 0$ 为整数。$0$ 的既约分母为 $1$。",
           "title": "Scheuerle 关于 OEIS A381670 分母为二的幂的猜想",
-          "value": "该猜想若成立，解便属于 $\\mathbb{Z}[1/2][[x]]$，因而方程可以模任意奇素数约化。"
+          "value": "猜想断言级数的每个系数的既约分母都是二的幂。若猜想成立，形式复合方程便可模任意奇素数约化。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "OEIS A381670, sole item in COMMENTS. The entry name specifies the functional equation and initial coefficients, OFFSET includes index zero, and PROG computes reduced denominators.",
         "path": "README.md",
         "prior_credit": "Thomas Scheuerle is credited with the conjecture in the 2025 OEIS entry. The cited Trureturing formalization proves the denominator assertion at every index and identifies its series by the normalization and functional equation appearing in the entry.",
-        "revision": "e77673c53bec09c90c847da8e64d7ac3aab23362",
-        "sha256": "6c80fda5be03f3f5e3b4e99baf63846b389f0bfeef8a943162c01fa7bba98dcb"
+        "revision": "3553012ad277612a26c8fc015914d02f284f79bf",
+        "sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e"
       },
       "state": "preparing",
       "target_digest": "84952fc40454affa5cd06fb3eed8cdea1407c392eb5fdc4570901ff6c579b0f9"
