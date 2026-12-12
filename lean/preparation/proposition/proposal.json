@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0} c_n x^n$ be the unique formal power series over $\\mathbb{Q}$ with $c_0=0$ and $c_1=1$ satisfying",
+      "id": "rational-normalization",
+      "lean_fragment": "def A381670.Normalized (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$",
+      "id": "formal-self-composition",
+      "lean_fragment": "PowerSeries.X * (A + 1) = A.subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0} c_n x^n$ be the unique formal power series over $\\mathbb{Q}$ with $c_0=0$ and $c_1=1$ satisfying\n$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$",
+      "id": "existence-and-uniqueness",
+      "lean_fragment": "(∃! A : PowerSeries ℚ, A381670.Normalized A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $n\\ge 0$ the positive denominator of $c_n$ in lowest terms is $2^e$ for some integer $e\\ge 0$. The reduced denominator of $0$ is $1$.",
+      "id": "universal-reduced-denominators",
+      "lean_fragment": "∀ A : PowerSeries ℚ, A381670.Normalized A →\n      ∀ n : ℕ, ∃ e : ℕ, (PowerSeries.coeff n A).den = 2 ^ e",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3553012ad277612a26c8fc015914d02f284f79bf",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the unique rational series by its initial coefficients and self-composition equation. It covers the reduced denominator of every ordinary coefficient, including zero coefficients.",
+      "credit": "Thomas Scheuerle is credited with the conjecture in the OEIS entry dated March third, two thousand twenty-five. The cited Trureturing formalization supplies the proof of the denominator statement and identifies the normalized series.",
+      "motivation": "The conjecture says that every coefficient has a reduced denominator that is a power of two. This would allow the formal composition equation to be reduced modulo any odd prime.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0} c_n x^n$ be the unique formal power series over $\\mathbb{Q}$ with $c_0=0$ and $c_1=1$ satisfying\n$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$\nProve that for every $n\\ge 0$ the positive denominator of $c_n$ in lowest terms is $2^e$ for some integer $e\\ge 0$. The reduced denominator of $0$ is $1$.",
+      "title": "Scheuerle’s power-of-two denominator conjecture for OEIS A381670"
+    },
+    "zh": {
+      "contribution": "形式化用起始系数和自复合方程刻画有理数域上唯一的形式幂级数，并覆盖每个普通系数的正既约分母，包括零系数。",
+      "credit": "整数数列在线百科全书条目署名 Thomas Scheuerle，条目日期为二〇二五年三月三日。引用的 Trureturing 形式化给出分母断言的证明，并确定归一化级数。",
+      "motivation": "猜想断言级数的每个系数的既约分母都是二的幂。若猜想成立，形式复合方程便可模任意奇素数约化。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0} c_n x^n$ 是 $\\mathbb{Q}$ 上唯一满足 $c_0=0$、$c_1=1$ 和下列方程的形式幂级数\n$$x\\bigl(A(x)+1\\bigr)=A\\bigl(A(x)\\bigr).$$\n证明对每个 $n\\ge 0$，$c_n$ 的正既约分母都等于某个 $2^e$，其中 $e\\ge 0$ 为整数。$0$ 的既约分母为 $1$。",
+      "title": "Scheuerle 关于 OEIS A381670 分母为二的幂的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164038-3ED5-oeis-a381670-compositional-square-dyadic-denominators",
+  "review_scope": {
+    "boundary_cases": "The first two normalized coefficients are zero and one, both with denominator one and exponent zero. Any later zero coefficient also has denominator one, and all indices are included.",
+    "correspondence": {
+      "conclusion": "The target identifies a unique normalized series and asserts that at every natural index its positive reduced denominator equals a power of two with a natural exponent.",
+      "correspondence": "Lean uses a predicate with both initial coefficients and the equation, a unique existence conjunct and a universal implication with an exponent chosen after the index. These encode the description of the series and the affirmative assertion in the comment.",
+      "definitions": "The formal variable, ordinary coefficients and self-composition correspond to the indeterminate, coefficient map and substitution on rational power series. The rational denominator operation returns the positive denominator in lowest terms.",
+      "hypotheses": "The same rational series has constant coefficient zero, linear coefficient one and satisfies the exact functional equation in the entry name. The zero constant coefficient permits self-composition.",
+      "reviewer": "site-review-L7oOhi6tOwEkdayBluCNJDU-WzHHCxV0cpninxX_AnM",
+      "scope": "The conjecture concerns the entire denominator sequence in A381670. Existence and uniqueness make its defining description explicit. The numerator cross-reference concerns another sequence, and rescaled even integrality is used in the proof.",
+      "source_statement": "The sole A381670 comment asks whether all terms are powers of two. The entry name, offset and PARI program identify these terms as reduced denominators of the ordinary rational coefficients starting at index zero."
+    },
+    "dependencies": "The target imports the Mathlib formal power series substitution module and uses the rational denominator operation. The proof candidate cites the pinned Trureturing construction, normalization and equation, uniqueness and denominator theorems.",
+    "domains": "The series and its coefficients are over the rationals, and the index and exponent are natural numbers starting at zero. The reduced denominator is a positive natural number.",
+    "nonvacuity": "The separate unique existence conjunct requires an actual normalized series. The pinned upstream construction and its functional equation supply the witness, and its uniqueness theorem identifies every admissible series with it.",
+    "preparer": "site-publication-3553012ad277612a26c8fc015914d02f284f79bf",
+    "reviewer": "site-review-L7oOhi6tOwEkdayBluCNJDU-WzHHCxV0cpninxX_AnM",
+    "source_sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e",
+    "target_digest": "84952fc40454affa5cd06fb3eed8cdea1407c392eb5fdc4570901ff6c579b0f9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas Scheuerle"
+    ],
+    "locator": "OEIS A381670, sole item in COMMENTS. The entry name specifies the functional equation and initial coefficients, OFFSET includes index zero, and PROG computes reduced denominators.",
+    "path": "README.md",
+    "prior_credit": "Thomas Scheuerle is credited with the conjecture in the 2025 OEIS entry. The cited Trureturing formalization proves the denominator assertion at every index and identifies its series by the normalization and functional equation appearing in the entry.",
+    "revision": "3553012ad277612a26c8fc015914d02f284f79bf",
+    "sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e"
+  },
+  "source_digest": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e",
+  "sources": {
+    "README.md": {
+      "sha256": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\ndef A381670.Normalized (A : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff A = 0 ∧ PowerSeries.coeff 1 A = 1 ∧\n    PowerSeries.X * (A + 1) = A.subst A\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, A381670.Normalized A) ∧\n    ∀ A : PowerSeries ℚ, A381670.Normalized A →\n      ∀ n : ℕ, ∃ e : ℕ, (PowerSeries.coeff n A).den = 2 ^ e\n",
+    "state": "preparing",
+    "target_digest": "84952fc40454affa5cd06fb3eed8cdea1407c392eb5fdc4570901ff6c579b0f9"
+  },
+  "target_id": "proposition"
+}

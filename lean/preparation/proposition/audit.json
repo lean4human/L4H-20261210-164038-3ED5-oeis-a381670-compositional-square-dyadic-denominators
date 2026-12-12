@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "This clause fixes degrees zero and one. Higher coefficients are constrained by the functional equation in the same predicate.",
+      "clause": "rational-normalization",
+      "conclusion": "The first two conjuncts of the normalized predicate express the two initial coefficients in the entry name and program.",
+      "definitions": "The constant coefficient map reads the ordinary degree zero coefficient, and the ordinary degree one coefficient is extracted by the coefficient map.",
+      "dependencies": "The clause uses ordinary power series coefficient maps over the rationals and the rational constants zero and one.",
+      "hypotheses": "The source series starts with the indeterminate and the program starts with coefficients zero and one. Lean requires these two values exactly.",
+      "nonvacuity": "The pinned rational generating series satisfies both initial coefficient equalities by its functional equation theorem.",
+      "quantifiers": "The input is any rational formal power series, and the two fixed coefficients constrain the series itself.",
+      "scope_and_credit": "The normalization comes from the entry name and program in the Scheuerle entry. Its witness belongs to the cited Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With constant coefficient zero, each degree of the formal self-composition uses finitely many coefficients, including at degree zero.",
+      "clause": "formal-self-composition",
+      "conclusion": "The Lean equality has the same left and right sides as the defining equation of the OEIS entry.",
+      "definitions": "The left side multiplies the formal indeterminate by the series plus the constant series one. The right side substitutes the series into itself.",
+      "dependencies": "The Mathlib substitution module supplies formal power series substitution and the formal indeterminate used in the equation.",
+      "hypotheses": "The preceding conjunct requires a zero constant coefficient, so the inner series admits formal substitution. The linear coefficient remains one.",
+      "nonvacuity": "The pinned functional equation theorem proves this equality for the constructed series with the stated initial coefficients.",
+      "quantifiers": "The equation is a single equality of formal series for each candidate series to which the normalization predicate is applied.",
+      "scope_and_credit": "The equation specifies which series occurs in Scheuerle’s conjecture. The pinned Trureturing theorem certifies it for its constructed series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both initial coefficients are required for the witness and for each competing series. The assertion ranges over the full formal power series ring.",
+      "clause": "existence-and-uniqueness",
+      "conclusion": "Unique existence makes explicit the identification of the particular rational series used in the manuscript and represented in the entry.",
+      "definitions": "The normalized predicate groups the prescribed constant and linear coefficients with the stated self-composition equation.",
+      "dependencies": "The proof candidate uses the fixed construction and both companion declarations. The target itself states unique existence with ordinary Lean logic.",
+      "hypotheses": "Every candidate ranges over rational series and must satisfy all three parts of the predicate to enter the uniqueness claim.",
+      "nonvacuity": "The pinned generating series is a witness by the functional equation theorem, and the uniqueness theorem makes every normalized series equal to it.",
+      "quantifiers": "There is exactly one rational formal power series satisfying the normalized predicate. Uniqueness compares an arbitrary such series with the witness.",
+      "scope_and_credit": "Unique existence records the defining description of Scheuerle’s series. The cited Trureturing declarations supply this part of the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero and any later zero coefficient are covered, with denominator one and exponent zero. The linear coefficient one has the same denominator.",
+      "clause": "universal-reduced-denominators",
+      "conclusion": "The positive reduced denominator equals two raised to the chosen nonnegative exponent, expressing the affirmative answer to the sole comment.",
+      "definitions": "The coefficient map selects the ordinary coefficient at the index, and the rational denominator operation gives its positive reduced denominator.",
+      "dependencies": "The candidate uses the fixed uniqueness and denominator declarations. The coefficient sequence in the latter is definitionally the coefficient map of the constructed series.",
+      "hypotheses": "The only series hypothesis is the complete normalization predicate. The index ranges over all natural numbers and the coefficient may be zero.",
+      "nonvacuity": "The unique existence clause supplies a normalized series. After uniqueness identifies any candidate with it, the pinned denominator theorem applies at every index.",
+      "quantifiers": "Every normalized series and every natural index are quantified before the existential natural exponent, which may depend on the index.",
+      "scope_and_credit": "This covers the entire conjecture credited to Scheuerle. The pinned Trureturing proof covers every index, including the zero coefficient cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d94df1cfc2db76fa6e30ee2f5e81d40f6470fd20b1845bb13ce45b5d9f586b8d",
+  "repository": "lean4human/L4H-20261210-164038-3ED5-oeis-a381670-compositional-square-dyadic-denominators",
+  "reviewer_operation": "site-review-L7oOhi6tOwEkdayBluCNJDU-WzHHCxV0cpninxX_AnM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sole COMMENTS item states the power of two conjecture for all terms. The entry name specifies the normalized rational series and its exact self-composition equation. The zero offset and the PARI denominator computation give the full index range and the meaning of each term. The frozen manuscript states these conditions and the reduced denominator convention. The Lean predicate matches the defining conditions, its unique existence clause identifies the series, and its final assertion covers every natural index with a separately chosen natural exponent.",
+  "source_digest": "4d46705a47cd177dbc041c41ffcf61037f10828fcf19f3c67a33ee55d4bbff2e",
+  "target_id": "proposition"
+}
